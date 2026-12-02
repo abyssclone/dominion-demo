@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Venue Demo</title>
+  <title>Event Hall Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,71 +15,74 @@
 
   <!-- HEADER -->
   <header class="header">
-    <a href="#top" class="logo" data-bind="venue.name">Venue</a>
+    <a href="#top" class="logo" data-bind="venue.name">Hall</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     <nav class="nav" id="nav">
-      <a href="#activities">Activities</a>
-      <a href="#packages">Packages</a>
+      <a href="#services">Services</a>
+      <a href="#halls">Our Halls</a>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
-      <a href="#book" class="btn btn-small">Book now</a>
+      <a href="#book" class="btn btn-small">Check a date</a>
     </nav>
   </header>
 
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-content">
+    <div class="hero-frame">
       <p class="hero-kicker">Welcome to</p>
-      <h1 data-bind="venue.name">Venue</h1>
+      <h1 data-bind="venue.name">Hall</h1>
+      <div class="gold-line" aria-hidden="true"></div>
       <p class="hero-tag" data-bind="venue.tagline"></p>
       <p class="hero-desc" data-bind="venue.description"></p>
       <div class="hero-actions">
-        <a href="#book" class="btn">Book your event</a>
-        <a href="#" class="btn btn-outline" id="heroWhatsapp">WhatsApp us</a>
+        <a href="#book" class="btn">Check a date</a>
+        <a href="#" class="btn btn-outline" id="heroWhatsapp" target="_blank" rel="noopener">Book a viewing</a>
       </div>
     </div>
-    <div class="hero-shapes" aria-hidden="true">
-      <span class="shape s1"></span>
-      <span class="shape s2"></span>
-      <span class="shape s3"></span>
-    </div>
   </section>
 
-  <!-- ACTIVITIES -->
-  <section class="section" id="activities">
-    <h2>What you can do</h2>
-    <p class="section-sub">Fun for every age and every occasion.</p>
-    <div class="cards" id="activityCards"></div>
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="eyebrow">What we host</p>
+    <h2>Our Services</h2>
+    <div class="gold-line" aria-hidden="true"></div>
+    <div class="cards" id="serviceCards"></div>
   </section>
 
-  <!-- PACKAGES -->
-  <section class="section section-alt" id="packages">
-    <h2>Packages &amp; prices</h2>
-    <p class="section-sub">Pick what suits you, then book in a minute.</p>
-    <div class="cards" id="packageCards"></div>
+  <!-- HALLS -->
+  <section class="section section-alt" id="halls">
+    <p class="eyebrow">Choose your space</p>
+    <h2>Our Halls</h2>
+    <div class="gold-line" aria-hidden="true"></div>
+    <div class="cards" id="hallCards"></div>
   </section>
 
   <!-- GALLERY -->
   <section class="section" id="gallery">
+    <p class="eyebrow">A glimpse inside</p>
     <h2>Gallery</h2>
-    <p class="section-sub">A peek at the fun.</p>
+    <div class="gold-line" aria-hidden="true"></div>
     <div class="gallery" id="galleryGrid"></div>
   </section>
 
   <!-- REVIEWS (hidden when empty) -->
   <section class="section section-alt" id="reviews" hidden>
-    <h2>What guests say</h2>
+    <p class="eyebrow">Kind words</p>
+    <h2>What Clients Say</h2>
+    <div class="gold-line" aria-hidden="true"></div>
     <div class="cards" id="reviewCards"></div>
   </section>
 
   <!-- BOOKING -->
   <section class="section" id="book">
-    <h2>Book your event</h2>
-    <p class="section-sub">Fill the form, pay the manager directly, and get confirmed.</p>
+    <p class="eyebrow">Reserve your date</p>
+    <h2>Book Your Event</h2>
+    <div class="gold-line" aria-hidden="true"></div>
+    <p class="section-sub">Fill the form, pay the deposit to the manager directly, and get your date confirmed.</p>
 
     <div class="steps" id="steps">
       <span class="step active" data-step="1">1. Details</span>
-      <span class="step" data-step="2">2. Pay</span>
+      <span class="step" data-step="2">2. Deposit</span>
       <span class="step" data-step="3">3. Confirmed</span>
     </div>
 
@@ -94,35 +97,36 @@
       <label>Event type
         <select id="bType"></select>
       </label>
-      <label>Package
-        <select id="bPackage"></select>
+      <label>Hall
+        <select id="bHall"></select>
       </label>
       <div class="row">
-        <label>Date
+        <label>Event date
           <input type="date" id="bDate" required />
         </label>
-        <label>Time
+        <label>Start time
           <input type="time" id="bTime" required />
         </label>
       </div>
-      <label>Number of guests
-        <input type="number" id="bGuests" min="1" value="10" required />
+      <label>Expected guests
+        <input type="number" id="bGuests" min="1" value="100" required />
       </label>
       <label>Notes (optional)
-        <textarea id="bNotes" rows="3" placeholder="Anything we should know?"></textarea>
+        <textarea id="bNotes" rows="3" placeholder="Tell us about your event"></textarea>
       </label>
       <p class="form-error" id="formError" role="alert"></p>
-      <button type="submit" class="btn btn-full">Continue to payment</button>
+      <button type="submit" class="btn btn-full">Continue to deposit</button>
     </form>
 
-    <!-- Step 2: payment -->
+    <!-- Step 2: deposit -->
     <div class="booking-card" id="payStep" hidden>
       <h3>Booking <span id="payId"></span></h3>
       <div class="summary" id="paySummary"></div>
 
       <div class="pay-box">
-        <p class="pay-title">Pay the manager directly by bank transfer</p>
+        <p class="pay-title">Pay the deposit directly to the manager by bank transfer</p>
         <p><strong id="payAmount"></strong></p>
+        <p class="pay-detail" id="payBalance"></p>
         <p class="pay-detail">Bank: <span data-bind="booking.bankName"></span></p>
         <p class="pay-detail">Account name: <span data-bind="booking.accountName"></span></p>
         <p class="pay-detail">Account number: <span data-bind="booking.accountNumber"></span></p>
@@ -143,7 +147,7 @@
     <div class="booking-card" id="doneStep" hidden>
       <div class="done-icon">⏳</div>
       <h3>Receipt received</h3>
-      <p>Thank you! The manager will check the payment and approve your booking. You will get a message once it is confirmed.</p>
+      <p>Thank you! The manager will confirm your deposit and approve your date. You will get a message once it is confirmed.</p>
       <p class="status-chip">Status: Waiting for manager approval</p>
       <p class="hint">In the live version the manager sees this booking in a private admin page and taps Approve or Reject.</p>
       <button class="btn btn-full" id="newBooking" type="button">Make another booking</button>
@@ -154,7 +158,7 @@
   <footer class="footer" id="contact">
     <div class="footer-grid">
       <div>
-        <h4 data-bind="venue.name">Venue</h4>
+        <h4 data-bind="venue.name">Hall</h4>
         <p data-bind="venue.description"></p>
       </div>
       <div>
@@ -179,4 +183,4 @@
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
-        </html>
+          </html>
