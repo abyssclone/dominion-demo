@@ -32,12 +32,13 @@
   $("igLink").href = C.venue.instagram;
   $("fbLink").href = C.venue.facebook;
 
-  const generalWa = waLink("Hello, I'd like to ask about booking an event.");
-  ["heroWhatsapp", "floatWhatsapp"].forEach((id) => {
-    $(id).href = generalWa;
-    $(id).target = "_blank";
-    $(id).rel = "noopener";
-  });
+  // WhatsApp buttons
+  $("heroWhatsapp").href = waLink(
+    "Hello, I'd like to book a viewing of " + C.venue.name + "."
+  );
+  $("floatWhatsapp").href = waLink(
+    "Hello, I'd like to ask about booking an event at " + C.venue.name + "."
+  );
 
   // ---------- Mobile menu ----------
   $("menuBtn").addEventListener("click", () => $("nav").classList.toggle("open"));
@@ -45,33 +46,32 @@
     a.addEventListener("click", () => $("nav").classList.remove("open"))
   );
 
-  // ---------- Activities ----------
-  C.activities.forEach((a) => {
+  // ---------- Services ----------
+  C.services.forEach((s) => {
     const card = el("div", "card");
-    card.append(el("div", "card-icon", a.icon), el("h3", "", a.title), el("p", "", a.text));
-    $("activityCards").append(card);
+    card.append(el("div", "card-number", s.number), el("h3", "", s.title), el("p", "", s.text));
+    $("serviceCards").append(card);
   });
 
-  // ---------- Packages ----------
-  C.packages.forEach((p, i) => {
+  // ---------- Halls ----------
+  C.halls.forEach((h, i) => {
     const card = el("div", "card");
-    const price = el("div", "price", money(p.price) + " ");
-    price.append(el("small", "", p.unit));
+    const price = el("div", "price", "From " + money(h.price) + " ");
+    price.append(el("small", "", h.unit));
     const list = el("ul", "features");
-    p.features.forEach((f) => list.append(el("li", "", f)));
-    const btn = el("button", "btn btn-full", "Book this");
+    h.features.forEach((f) => list.append(el("li", "", f)));
+    const btn = el("button", "btn btn-full", "Check this hall");
     btn.type = "button";
     btn.addEventListener("click", () => {
-      $("bPackage").value = String(i);
+      $("bHall").value = String(i);
       $("book").scrollIntoView({ behavior: "smooth" });
     });
-    card.append(el("h3", "", p.name), price, list, btn);
-    $("packageCards").append(card);
+    card.append(el("h3", "", h.name), price, list, btn);
+    $("hallCards").append(card);
   });
 
   // ---------- Gallery ----------
-  const icons = ["🛼", "🎉", "🎱", "🎂", "🎈", "⭐"];
-  C.gallery.forEach((src, i) => {
+  C.gallery.forEach((src) => {
     const item = el("div", "gallery-item");
     if (src) {
       const img = el("img");
@@ -80,7 +80,7 @@
       img.loading = "lazy";
       item.append(img);
     } else {
-      item.textContent = icons[i % icons.length];
+      item.textContent = "◆";
     }
     $("galleryGrid").append(item);
   });
@@ -101,10 +101,10 @@
     o.value = t;
     $("bType").append(o);
   });
-  C.packages.forEach((p, i) => {
-    const o = el("option", "", p.name + " (" + money(p.price) + " " + p.unit + ")");
+  C.halls.forEach((h, i) => {
+    const o = el("option", "", h.name + " (up to " + h.capacity + " guests)");
     o.value = String(i);
-    $("bPackage").append(o);
+    $("bHall").append(o);
   });
 
   const today = new Date();
@@ -148,38 +148,48 @@
     const date = $("bDate").value;
     const time = $("bTime").value;
     const guests = parseInt($("bGuests").value, 10);
+    const hall = C.halls[Number($("bHall").value)];
 
     if (name.length < 2) return (err.textContent = "Please enter your name.");
     if (phone.replace(/\D/g, "").length < 10) return (err.textContent = "Please enter a valid phone number.");
-    if (!date) return (err.textContent = "Please choose a date.");
+    if (!date) return (err.textContent = "Please choose your event date.");
     if (date < $("bDate").min) return (err.textContent = "That date has already passed.");
-    if (!time) return (err.textContent = "Please choose a time.");
-    if (!guests || guests < 1) return (err.textContent = "Enter the number of guests.");
+    if (!time) return (err.textContent = "Please choose a start time.");
+    if (!guests || guests < 1) return (err.textContent = "Enter the number of expected guests.");
+    if (guests > hall.capacity)
+      return (err.textContent =
+        hall.name + " seats up to " + hall.capacity + " guests. Please choose a larger hall.");
 
-    const pkg = C.packages[Number($("bPackage").value)];
-    const total = pkg.unit.includes("person") ? pkg.price * guests : pkg.price;
+    const total = hall.price;
+    const deposit = Math.round((total * C.booking.depositPercent) / 100);
 
     booking = {
       id: makeId(),
       name, phone, date, time, guests,
       type: $("bType").value,
-      pkg: pkg.name,
-      total
+      hall: hall.name,
+      total,
+      deposit,
+      balance: total - deposit
     };
 
     renderPayStep();
     showStep(2);
   });
 
-  // ---------- Step 2: payment ----------
+  // ---------- Step 2: deposit ----------
   function renderPayStep() {
     $("payId").textContent = booking.id;
-    $("payAmount").textContent = "Amount to pay: " + money(booking.total);
+    $("payAmount").textContent =
+      "Deposit to pay (" + C.booking.depositPercent + "%): " + money(booking.deposit);
+    $("payBalance").textContent =
+      "Hall price: " + money(booking.total) + ". Balance of " + money(booking.balance) +
+      " is paid to the manager before your event.";
 
     const rows = [
       ["Name", booking.name],
       ["Event", booking.type],
-      ["Package", booking.pkg],
+      ["Hall", booking.hall],
       ["Date", booking.date + " at " + booking.time],
       ["Guests", String(booking.guests)]
     ];
@@ -192,12 +202,12 @@
     });
 
     $("chatManager").href = waLink(
-      "Hello, my booking ID is " + booking.id + " for " + booking.date +
-      ". I'm about to pay " + money(booking.total) + "."
+      "Hello, my booking ID is " + booking.id + " for " + booking.hall + " on " +
+      booking.date + ". I'm about to pay the deposit of " + money(booking.deposit) + "."
     );
     $("holdNote").textContent =
-      "Your slot is held for " + C.booking.holdHours +
-      " hours. If no receipt is uploaded in that time, the slot opens up again.";
+      "Your date is held for " + C.booking.holdHours +
+      " hours. If no receipt is uploaded in that time, the date opens up again.";
     $("receipt").value = "";
     $("payError").textContent = "";
   }
@@ -222,7 +232,7 @@
   // ---------- Step 3: done ----------
   $("newBooking").addEventListener("click", () => {
     $("bookingForm").reset();
-    $("bGuests").value = 10;
+    $("bGuests").value = 100;
     booking = null;
     showStep(1);
   });
