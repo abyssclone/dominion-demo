@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venue Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="demo-banner">Demo preview: booking is not live yet</div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#top" class="logo" data-bind="venue.name">Venue</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#activities">Activities</a>
+      <a href="#packages">Packages</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#book" class="btn btn-small">Book now</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <p class="hero-kicker">Welcome to</p>
+      <h1 data-bind="venue.name">Venue</h1>
+      <p class="hero-tag" data-bind="venue.tagline"></p>
+      <p class="hero-desc" data-bind="venue.description"></p>
+      <div class="hero-actions">
+        <a href="#book" class="btn">Book your event</a>
+        <a href="#" class="btn btn-outline" id="heroWhatsapp">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="hero-shapes" aria-hidden="true">
+      <span class="shape s1"></span>
+      <span class="shape s2"></span>
+      <span class="shape s3"></span>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="section" id="activities">
+    <h2>What you can do</h2>
+    <p class="section-sub">Fun for every age and every occasion.</p>
+    <div class="cards" id="activityCards"></div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section section-alt" id="packages">
+    <h2>Packages &amp; prices</h2>
+    <p class="section-sub">Pick what suits you, then book in a minute.</p>
+    <div class="cards" id="packageCards"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <h2>Gallery</h2>
+    <p class="section-sub">A peek at the fun.</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <!-- REVIEWS (hidden when empty) -->
+  <section class="section section-alt" id="reviews" hidden>
+    <h2>What guests say</h2>
+    <div class="cards" id="reviewCards"></div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section" id="book">
+    <h2>Book your event</h2>
+    <p class="section-sub">Fill the form, pay the manager directly, and get confirmed.</p>
+
+    <div class="steps" id="steps">
+      <span class="step active" data-step="1">1. Details</span>
+      <span class="step" data-step="2">2. Pay</span>
+      <span class="step" data-step="3">3. Confirmed</span>
+    </div>
+
+    <!-- Step 1: form -->
+    <form class="booking-card" id="bookingForm" novalidate>
+      <label>Full name
+        <input type="text" id="bName" placeholder="Your name" required />
+      </label>
+      <label>Phone number
+        <input type="tel" id="bPhone" placeholder="080..." required />
+      </label>
+      <label>Event type
+        <select id="bType"></select>
+      </label>
+      <label>Package
+        <select id="bPackage"></select>
+      </label>
+      <div class="row">
+        <label>Date
+          <input type="date" id="bDate" required />
+        </label>
+        <label>Time
+          <input type="time" id="bTime" required />
+        </label>
+      </div>
+      <label>Number of guests
+        <input type="number" id="bGuests" min="1" value="10" required />
+      </label>
+      <label>Notes (optional)
+        <textarea id="bNotes" rows="3" placeholder="Anything we should know?"></textarea>
+      </label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button type="submit" class="btn btn-full">Continue to payment</button>
+    </form>
+
+    <!-- Step 2: payment -->
+    <div class="booking-card" id="payStep" hidden>
+      <h3>Booking <span id="payId"></span></h3>
+      <div class="summary" id="paySummary"></div>
+
+      <div class="pay-box">
+        <p class="pay-title">Pay the manager directly by bank transfer</p>
+        <p><strong id="payAmount"></strong></p>
+        <p class="pay-detail">Bank: <span data-bind="booking.bankName"></span></p>
+        <p class="pay-detail">Account name: <span data-bind="booking.accountName"></span></p>
+        <p class="pay-detail">Account number: <span data-bind="booking.accountNumber"></span></p>
+      </div>
+
+      <a href="#" class="btn btn-whatsapp btn-full" id="chatManager" target="_blank" rel="noopener">Chat with the manager on WhatsApp</a>
+
+      <label class="upload">Upload your payment receipt
+        <input type="file" id="receipt" accept="image/*,.pdf" />
+      </label>
+      <p class="hint" id="holdNote"></p>
+      <p class="form-error" id="payError" role="alert"></p>
+      <button class="btn btn-full" id="submitReceipt" type="button">Submit receipt</button>
+      <button class="link-btn" id="backToForm" type="button">← Edit booking details</button>
+    </div>
+
+    <!-- Step 3: confirmation -->
+    <div class="booking-card" id="doneStep" hidden>
+      <div class="done-icon">⏳</div>
+      <h3>Receipt received</h3>
+      <p>Thank you! The manager will check the payment and approve your booking. You will get a message once it is confirmed.</p>
+      <p class="status-chip">Status: Waiting for manager approval</p>
+      <p class="hint">In the live version the manager sees this booking in a private admin page and taps Approve or Reject.</p>
+      <button class="btn btn-full" id="newBooking" type="button">Make another booking</button>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div>
+        <h4 data-bind="venue.name">Venue</h4>
+        <p data-bind="venue.description"></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p data-bind="venue.address"></p>
+        <p>📞 <span data-bind="venue.phone"></span></p>
+        <p>✉️ <span data-bind="venue.email"></span></p>
+        <p>🕒 <span data-bind="venue.hours"></span></p>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <p><a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a></p>
+        <p><a id="fbLink" href="#" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> <span data-bind="venue.name"></span></p>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="#" class="float-wa" id="floatWhatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+        </html>
