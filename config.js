@@ -1,47 +1,46 @@
-// config.js - all venue details live here.
-// To reuse for another client, edit only this file.
+// config.js - all hall details live here.
+// Everything marked SAMPLE is a placeholder until the client gives real details.
 
 const CONFIG = {
   venue: {
-    name: "The Rollerbeats Centre",
-    tagline: "Skate. Play. Celebrate.",
-    description: "Your home for birthdays, parties and unforgettable fun in Ibadan.",
-    address: "Ogunmola St, opposite UBA, Challenge, Ibadan",
-    phone: "0000 000 0000",
-    whatsapp: "2340000000000", // international format, no + or spaces
-    email: "hello@example.com",
-    hours: "Daily, 12pm - 10pm",
-    instagram: "#",
+    name: "Dominion Halls",
+    tagline: "Where Every Celebration Begins",
+    description: "A full-service event centre in the heart of Ring Road, Ibadan, for weddings, corporate events and social gatherings.",
+    address: "76, Mko Abiola Way, Ring Road, Ibadan",
+    phone: "0000 000 0000",                // SAMPLE
+    whatsapp: "2340000000000",             // SAMPLE, international format, no + or spaces
+    email: "hello@example.com",            // SAMPLE
+    hours: "Mon - Sat, 9am - 6pm",         // SAMPLE
+    instagram: "https://instagram.com/dominion_halls",
     facebook: "#"
   },
 
   colors: {
-    primary: "#FF5A36",    // orange
-    secondary: "#2D7DFF",  // blue
-    accent: "#FFC300",     // yellow
-    fun: "#22C55E",        // green
-    pink: "#FF4FA3",
-    dark: "#1B1B3A",
-    light: "#FFF8EE"
+    gold: "#C9A24B",
+    goldLight: "#E8CE8A",
+    black: "#0B0B0D",
+    charcoal: "#17171B",
+    purple: "#3B1F6B",
+    ivory: "#F6F1E7"
   },
 
-  activities: [
-    { icon: "🛼", title: "Roller Skating", text: "Sessions for kids and adults, all skill levels." },
-    { icon: "🎱", title: "Games Room", text: "Pool table and arcade-style games." },
-    { icon: "🎉", title: "Parties & Events", text: "Birthdays, school outings and corporate fun." },
-    { icon: "🍕", title: "Snacks & Drinks", text: "Food and refreshments on site." }
+  services: [
+    { number: "01", title: "Weddings", text: "Receptions and ceremonies styled for your big day." },
+    { number: "02", title: "Corporate Events", text: "Conferences, launches, seminars and award nights." },
+    { number: "03", title: "Social Gatherings", text: "Birthdays, anniversaries, naming ceremonies and more." }
   ],
 
-  packages: [
-    { name: "Skate Session", price: 5000, unit: "per person", features: ["2 hours skating", "Skate hire included", "Safety gear"] },
-    { name: "Birthday Bash", price: 150000, unit: "per event", features: ["Up to 20 guests", "3 hours venue", "Party host", "Decorated space"] },
-    { name: "Group / School Trip", price: 3500, unit: "per person", features: ["Minimum 15 people", "Supervised session", "Group photo"] }
+  // SAMPLE halls, capacities and prices
+  halls: [
+    { name: "The Grand Hall", capacity: 500, price: 600000, unit: "per event", features: ["Seats up to 500 guests", "Stage and sound system", "Air conditioning", "Bridal room"] },
+    { name: "The Executive Hall", capacity: 200, price: 350000, unit: "per event", features: ["Seats up to 200 guests", "Projector and screen", "Air conditioning", "Backup power"] },
+    { name: "The Garden Terrace", capacity: 100, price: 250000, unit: "per event", features: ["Seats up to 100 guests", "Open-air setting", "Lighting and decor space", "Parking"] }
   ],
 
-  eventTypes: ["Birthday party", "Skating session", "School trip", "Corporate event", "Other"],
+  eventTypes: ["Wedding", "Corporate event", "Birthday", "Anniversary", "Other"],
 
   gallery: [
-    // Add real photo file names later, e.g. "photos/rink1.jpg"
+    // Add the client's own photo file names later, e.g. "photos/hall1.jpg"
     "", "", "", "", "", ""
   ],
 
@@ -50,10 +49,11 @@ const CONFIG = {
   ],
 
   booking: {
-    holdHours: 24, // slot is held this long while waiting for payment
-    bankName: "Bank name here",
-    accountName: "Account name here",
-    accountNumber: "0000000000",
+    holdHours: 24,        // date is held this long while waiting for the deposit
+    depositPercent: 50,   // share of the hall price paid to confirm the date
+    bankName: "Bank name here",           // SAMPLE
+    accountName: "Account name here",     // SAMPLE
+    accountNumber: "0000000000",          // SAMPLE
     currency: "₦"
   }
 };
